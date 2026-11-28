@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10101d">
+<title>LIFE MEMORY</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10101d;color:white;
+ font-family:Arial,sans-serif;padding:22px;
+}
+header{text-align:center;padding:25px 0}
+.logo{font-size:30px;font-weight:bold;color:#b99aff}
+.subtitle{color:#aaa;font-size:13px;margin-top:8px}
+.search{
+ width:100%;padding:15px;border-radius:14px;
+ background:#202034;border:1px solid #393653;
+ color:white;font-size:15px;margin:15px 0;
+}
+h2{font-size:19px;margin-top:28px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{
+ background:#202034;border:1px solid #383451;
+ padding:20px 12px;border-radius:17px;text-align:center;
+}
+.card span{font-size:28px;display:block;margin-bottom:10px}
+.card p{margin:0;font-weight:bold}
+button{
+ background:#8060cf;color:white;border:0;
+ padding:14px;border-radius:13px;font-size:15px;
+ width:100%;margin-top:15px;
+}
+.story{
+ background:linear-gradient(135deg,#38275e,#17172c);
+ padding:22px;border-radius:17px;margin-top:12px;
+}
+footer{text-align:center;color:#888;font-size:12px;margin:40px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">✦ LIFE MEMORY</div>
+ <div class="subtitle">YOUR LIFE • YOUR MEMORIES</div>
+ <h2>مرحباً بك في ذاكرتك ❤️</h2>
+ <p>كل لحظة تستحق أن تبقى</p>
+</header>
+
+<input class="search" placeholder="🔍 ابحث عن ذكرياتك...">
+
+<h2>ماذا تريد أن تفعل؟</h2>
+<div class="grid">
+ <div class="card" onclick="addMemory()">
+  <span>✍️</span><p>كتابة ذكرى</p>
+ </div>
+ <div class="card" onclick="document.getElementById('files').click()">
+  <span>📷</span><p>إضافة ملفات</p>
+ </div>
+ <div class="card" onclick="alert('قريباً: مكتبة القصص')">
+  <span>📚</span><p>مكتبة الذكريات</p>
+ </div>
+ <div class="card" onclick="alert('قريباً: مساعد الذكاء الاصطناعي')">
+  <span>🤖</span><p>الذكاء الاصطناعي</p>
+ </div>
+</div>
+
+<input id="files" type="file" accept="image/*,video/*,.pdf" multiple hidden>
+
+<h2>آخر ذكرياتك</h2>
+<div id="stories">
+ <div class="story">✨ لم تبدأ كتابة ذكرياتك بعد</div>
+</div>
+
+<button onclick="addMemory()">+ إضافة ذكرى جديدة</button>
+
+<footer>
+ LIFE MEMORY<br><br>
+ Created by Marouane Remmani<br>
+ marwaneremmani@gmail.com
+</footer>
+
+<script>
+function addMemory(){
+ let title=prompt("ما اسم هذه الذكرى؟");
+ if(!title)return;
+ let content=prompt("اكتب تفاصيل الذكرى:");
+ if(!content)return;
+ let box=document.createElement("div");
+ box.className="story";
+ let heading=document.createElement("h3");
+ heading.textContent="📖 "+title;
+ let paragraph=document.createElement("p");
+ paragraph.textContent=content;
+ box.append(heading,paragraph);
+ document.getElementById("stories").prepend(box);
+}
+</script>
+</body>
+</html>
